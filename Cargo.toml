@@ -1,0 +1,9 @@
+[package]
+name = "abidec-cli"
+version = "0.1.0"
+edition = "2021"
+authors = ["Katrin Schulz"]
+description = "Static ABI return data decoder for fixed-size words."
+license = "MIT"
+
+[dependencies]
