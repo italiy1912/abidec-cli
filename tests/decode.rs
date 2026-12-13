@@ -41,6 +41,13 @@ fn decodes_bool_and_bytes32() {
 }
 
 #[test]
+fn decodes_zero_address() {
+    let types = parse_types("address").unwrap();
+    let values = decode_static(&types, &data(&["0"])).unwrap();
+    assert_eq!(values[0].to_string(), "0x0000000000000000000000000000000000000000");
+}
+
+#[test]
 fn rejects_dirty_address_padding() {
     let types = vec![StaticType::Address];
     let dirty = format!("0x01{}", "00".repeat(31));
